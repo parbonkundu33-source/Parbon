@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HACKER TERMINAL</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#020703;
+ color:#00ff66;
+ font-family:monospace;
+ padding:20px;
+}
+.box{
+ max-width:600px;
+ margin:35px auto;
+ border:1px solid #00ff66;
+ padding:20px;
+ box-shadow:0 0 25px #00ff6655;
+ border-radius:10px;
+}
+h2{
+ text-align:center;
+ text-shadow:0 0 12px #00ff66;
+}
+#terminal{
+ min-height:260px;
+ font-size:14px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+.bar{
+ width:100%;
+ height:15px;
+ border:1px solid #00ff66;
+ margin-top:20px;
+}
+#progress{
+ height:100%;
+ width:0%;
+ background:#00ff66;
+ box-shadow:0 0 12px #00ff66;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:20px;
+ background:#00ff66;
+ color:black;
+ border:0;
+ font-weight:bold;
+ font-size:17px;
+}
+#final{
+ text-align:center;
+ font-size:22px;
+ margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>⚡ HACKER TERMINAL ⚡</h2>
+
+<p> SYSTEM: ONLINE</p>
+<p> SECURITY: DEMO MODE</p>
+<hr>
+
+<div id="terminal">
+Waiting for user...
+</div>
+
+<div class="bar">
+<div id="progress"></div>
+</div>
+
+<p id="percent">0%</p>
+
+<button onclick="start()">START SCANNING</button>
+
+<div id="final"></div>
+
+</div>
+
+<script>
+
+let started=false;
+
+function start(){
+
+if(started)return;
+started=true;
+
+let lines=[
+"> Initializing fake terminal...",
+"> Establishing demo connection...",
+"> Scanning imaginary network...",
+"> Analyzing fictional data...",
+"> Loading secret mission...",
+"> Checking friendship status...",
+"> Detecting extreme PAGOL level...",
+"> Finalizing prank..."
+];
+
+let terminal=document.getElementById("terminal");
+let i=0;
+let progress=0;
+
+function nextLine(){
+
+if(i<lines.length){
+
+let line=document.createElement("div");
+line.textContent=lines[i];
+terminal.appendChild(line);
+i++;
+
+setTimeout(nextLine,850);
+
+}else{
+
+let timer=setInterval(()=>{
+
+progress+=2;
+document.getElementById("progress").style.width=
+progress+"%";
+
+document.getElementById("percent").textContent=
+progress+"%";
+
+if(progress>=100){
+clearInterval(timer);
+
+document.getElementById("final").innerHTML=
+"<h2>ACCESS GRANTED</h2>"+
+"<h1>🤣 PRANK SUCCESSFUL!</h1>"+
+"<p>ভাইয়া ভয় টয় পাইলা নাকি আবার। কিছু মনে কইরো না একটু মজা করলাম আর কি!চুদলিংপং🤣  😂</p>"+
+"<p>YOUR FRIENDSHIP SCORE: 100%</p>";
+
+}
+
+},65);
+
+}
+
+}
+
+terminal.innerHTML="";
+nextLine();
+
+}
+
+</script>
+</body>
+</html>
